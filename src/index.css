@@ -376,7 +376,6 @@ body {
     transform: translateX(-50%);
   }
 }
-}
 
 /* Prevent marquee overlap */
 .marquee-container {
