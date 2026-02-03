@@ -1,0 +1,111 @@
+:root {
+  /* Simplified color scheme: Blue, Green, White only */
+  --color-1: #3b82f6;
+  /* Blue */
+  --color-2: #10b981;
+  /* Green */
+  --color-3: #ffffff;
+  /* White */
+}
+
+.gooey-nav-container {
+  position: relative;
+  width: 100%;
+}
+
+.gooey-nav-container nav {
+  display: flex;
+  position: relative;
+  transform: translate3d(0, 0, 0.01px);
+  width: 100%;
+  justify-content: center;
+}
+
+.gooey-nav-container nav ul {
+  display: flex;
+  gap: 3.5em;
+  list-style: none;
+  padding: 0 2em;
+  margin: 0;
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  width: 100%;
+  justify-content: center;
+}
+
+.gooey-nav-container nav ul li {
+  border-radius: 100vw;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #ffffff;
+  padding: 0.5em 1em;
+}
+
+.gooey-nav-container nav ul li a {
+  display: inline-block;
+  padding: 0.8em 1.4em;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  font-size: 1rem;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+
+.gooey-nav-container nav ul li:focus-within:has(:focus-visible) {
+  outline: 2px solid rgba(59, 130, 246, 0.3);
+  outline-offset: 2px;
+}
+
+.gooey-nav-container nav ul li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(16, 185, 129, 0.8));
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.gooey-nav-container nav ul li.active {
+  color: #000000;
+  font-weight: 600;
+}
+
+.gooey-nav-container nav ul li.active::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Simple indicator with refined colors */
+.simple-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(16, 185, 129, 0.8));
+  border-radius: 100vw;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.15);
+}
+
+.simple-indicator::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(16, 185, 129, 0.6));
+  border-radius: 100vw;
+  opacity: 0.3;
+  filter: blur(6px);
+  z-index: -1;
+}

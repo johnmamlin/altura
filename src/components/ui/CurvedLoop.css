@@ -1,0 +1,45 @@
+.curved-loop-container {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.curved-loop-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.curved-loop-text {
+  font-size: 3rem;
+  font-weight: 600;
+  fill: rgba(255, 255, 255, 0.4);
+  animation: marquee 20s linear infinite;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .curved-loop-text {
+    font-size: 2rem;
+  }
+
+  .curved-loop-text-duplicate {
+    font-size: 2rem;
+  }
+}
