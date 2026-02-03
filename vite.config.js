@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/altura-strategies/', 
   plugins: [react(), tailwindcss()],
   server: {
     host: '0.0.0.0', // Allow access from any device on the network
