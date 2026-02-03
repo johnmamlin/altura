@@ -55,7 +55,7 @@ const Layout = () => {
       </div>
 
       {/* Professional Glass Navbar - Unified Brand Mark */}
-      <nav className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 sm:px-8 py-3 
+      <nav className={`fixed top-6 left-1/2 -translate-x-1/2 z-[150] px-4 sm:px-8 py-3 
                 bg-white/5 border border-white/10 backdrop-blur-md 
                 rounded-full flex items-center gap-4 sm:gap-8 shadow-2xl transition-all duration-300 ${scrolled ? 'border-white/20' : 'border-white/10'
         }`}>

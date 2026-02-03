@@ -36,7 +36,7 @@ const Home = () => {
           {/* Hero Background - Nairobi Skyline */}
           <div className="hero-background fixed inset-0 z-0">
             <img
-              src="https://images.unsplash.com/photo-1559757148-5c350a0a2ea7?q=80&w=2000&auto=format&fit=crop"
+              src="/altura-strategies/images/nairobi-skyline.jpg"
               alt="Nairobi Skyline"
               className="w-full h-full object-cover brightness-[0.4] saturate-[0.8]"
               loading="lazy"
@@ -46,38 +46,67 @@ const Home = () => {
           </div>
 
           {/* Hero Content */}
-          <div ref={heroRef} className="hero-content relative z-10 min-h-screen flex items-center justify-center px-6">
-            <div className="text-center space-y-8 max-w-6xl">
-              {/* ALTURA Logo - Cinematic Scaling */}
-              <div className="hero-logo">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-jakarta font-extrabold tracking-tight text-white leading-tight">
-                  ALTURA
-                </h1>
-                <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-jakarta font-light bg-gradient-to-r from-[#34D399] to-[#3B82F6] bg-clip-text text-transparent uppercase tracking-[0.3em] leading-relaxed mt-4">
-                  Health Strategies Limited
+          <div ref={heroRef} className="hero-content relative z-10 min-h-screen flex items-center justify-center px-4 sm:px-6">
+            <div className="text-center space-y-12 sm:space-y-16 max-w-5xl">
+              {/* ALTURA Logo - Apple-inspired Design */}
+              <div className="hero-logo space-y-6 sm:space-y-8">
+                <div className="relative">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-jakarta font-extrabold tracking-tight text-white leading-tight">
+                    ALTURA
+                  </h1>
+                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-blue-500/10 to-emerald-500/10 blur-3xl scale-110"></div>
+                </div>
+                <div className="relative">
+                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-blue-500/20 blur-2xl scale-105"></div>
+                  <p className="relative text-lg sm:text-xl md:text-2xl lg:text-3xl font-jakarta font-light bg-gradient-to-r from-[#34D399] via-[#3B82F6] to-[#34D399] bg-clip-text text-transparent uppercase tracking-[0.15em] sm:tracking-[0.2em] leading-relaxed">
+                    Health Strategies Limited
+                  </p>
+                </div>
+              </div>
+
+              {/* Hero Description - Premium Typography */}
+              <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
+                <p className="text-gray-200 text-lg sm:text-xl md:text-2xl leading-relaxed font-jakarta font-light">
+                  Founded by a Cuba-trained Consultant Physician with National Government and NGO leadership experience, 
+                  advancing African healthcare through strategic policy implementation and clinical excellence.
                 </p>
               </div>
 
-              {/* Hero Description */}
-              <p className="max-w-3xl mx-auto text-gray-300 text-xl md:text-2xl leading-relaxed font-body">
-                Founded by a Cuba-trained Consultant Physician with National Government and NGO leadership experience, advancing African healthcare through strategic policy implementation and clinical excellence.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              {/* Premium Action Buttons - Apple-style */}
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 justify-center items-center">
                 <Link
                   to="/about"
-                  className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-[0_10px_20px_rgba(16,185,129,0.2)] font-button rounded-xl hover:scale-[1.02] transition-all duration-300 flex items-center gap-3 min-h-[48px]"
+                  className="group relative inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 sm:py-6 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-jakarta font-semibold text-base sm:text-lg rounded-2xl hover:scale-[1.03] transition-all duration-500 shadow-[0_25px_50px_rgba(16,185,129,0.4)] hover:shadow-[0_30px_60px_rgba(16,185,129,0.5)] min-h-[56px] sm:min-h-[64px] overflow-hidden"
                 >
-                  Our Legacy
-                  <MoveRight className="w-5 h-5" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                  <span className="relative z-10">Our Legacy</span>
+                  <MoveRight className="relative z-10 w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-1 transition-transform duration-300" />
                 </Link>
+                
                 <Link
                   to="/contact"
-                  className="px-8 py-4 bg-white/5 backdrop-blur-md border border-white/20 text-white hover:bg-white/10 font-button rounded-xl transition-all duration-300 min-h-[48px]"
+                  className="group relative inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 sm:py-6 bg-white/10 backdrop-blur-2xl border border-white/20 text-white font-jakarta font-medium text-base sm:text-lg rounded-2xl hover:bg-white/15 hover:border-white/40 transition-all duration-500 min-h-[56px] sm:min-h-[64px] overflow-hidden"
                 >
-                  Strategic Partnership
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-blue-500/15 to-blue-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                  <span className="relative z-10">Strategic Partnership</span>
+                  <div className="relative z-10 w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-white/60 group-hover:border-white group-hover:scale-110 transition-all duration-300"></div>
                 </Link>
+              </div>
+
+              {/* Trust Indicators - Apple-style */}
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-6 sm:gap-12 text-sm sm:text-base text-gray-300 font-jakarta">
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 bg-emerald-400 rounded-full animate-pulse shadow-lg shadow-emerald-400/50"></div>
+                  <span className="font-medium">15+ Years Experience</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 bg-blue-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50"></div>
+                  <span className="font-medium">Global Impact</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 bg-emerald-400 rounded-full animate-pulse shadow-lg shadow-emerald-400/50"></div>
+                  <span className="font-medium">Clinical Excellence</span>
+                </div>
               </div>
             </div>
           </div>
@@ -148,20 +177,62 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Call to Action */}
-          <div className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
-            <div className="max-w-7xl mx-auto text-center">
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Transform Healthcare?</h2>
-              <p className="text-xl text-gray-300 mb-8">
-                Join us in advancing healthcare excellence across Africa through strategic partnerships and innovative solutions.
-              </p>
-              <Link
-                to="/contact"
-                className="px-8 py-4 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-button rounded-xl hover:scale-[1.02] transition-all duration-300 flex items-center gap-3 shadow-xl min-h-[48px] mx-auto"
-              >
-                Start Strategic Partnership
-                <MoveRight className="w-5 h-5" />
-              </Link>
+          {/* Call to Action - Apple-inspired Design */}
+          <div className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+            {/* Background Glow Effect */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-emerald-500/5 to-transparent"></div>
+            
+            <div className="relative max-w-6xl mx-auto text-center">
+              {/* Section Header */}
+              <div className="space-y-6 sm:space-y-8 mb-12 sm:mb-16">
+                <div className="relative">
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-jakarta font-bold text-white leading-tight">
+                    Ready to Transform 
+                    <span className="block bg-gradient-to-r from-blue-400 via-emerald-400 to-blue-400 bg-clip-text text-transparent">
+                      Healthcare?
+                    </span>
+                  </h2>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-emerald-500/10 to-blue-500/10 blur-3xl scale-110"></div>
+                </div>
+                
+                <p className="text-lg sm:text-xl md:text-2xl text-gray-200 leading-relaxed font-jakarta font-light max-w-4xl mx-auto">
+                  Join us in advancing healthcare excellence across Africa through strategic partnerships and innovative solutions.
+                </p>
+              </div>
+
+              {/* Premium CTA Button - Apple-style */}
+              <div className="relative inline-block">
+                {/* Button Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 via-emerald-500/20 to-blue-500/20 blur-2xl scale-110"></div>
+                
+                <Link
+                  to="/contact"
+                  className="group relative inline-flex items-center justify-center gap-4 px-12 sm:px-16 py-5 sm:py-7 bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-600 text-white font-jakarta font-semibold text-lg sm:text-xl rounded-2xl hover:scale-[1.03] transition-all duration-700 shadow-[0_30px_60px_rgba(59,130,246,0.4)] hover:shadow-[0_40px_80px_rgba(59,130,246,0.6)] min-h-[64px] sm:min-h-[72px] overflow-hidden"
+                >
+                  {/* Shimmer Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/25 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1200"></div>
+                  
+                  {/* Button Content */}
+                  <span className="relative z-10">Start Strategic Partnership</span>
+                  <MoveRight className="relative z-10 w-6 h-6 sm:w-7 sm:h-7 group-hover:translate-x-2 transition-transform duration-400" />
+                </Link>
+              </div>
+
+              {/* Trust Indicators */}
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 mt-16 sm:mt-20">
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 bg-blue-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50"></div>
+                  <span className="text-gray-300 font-medium">Expert Leadership</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 bg-emerald-400 rounded-full animate-pulse shadow-lg shadow-emerald-400/50"></div>
+                  <span className="text-gray-300 font-medium">Proven Results</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 bg-blue-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50"></div>
+                  <span className="text-gray-300 font-medium">Global Impact</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

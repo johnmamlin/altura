@@ -27,7 +27,7 @@ const Contact = () => {
       {/* Nairobi Skyline Background */}
       <div className="absolute inset-0">
         <img
-          src="http://googleusercontent.com/image_collection/image_retrieval/2586898164404073594_0"
+          src="/altura-strategies/images/nairobi-skyline.jpg"
           alt="Nairobi Skyline"
           className="w-full h-full object-cover opacity-40"
           loading="lazy"
@@ -49,8 +49,8 @@ const Contact = () => {
                 <div className="md:col-span-2 bg-emerald-950/50 p-8 border-r border-white/10">
                   <div className="space-y-8">
                     <div>
-                      <h2 className="text-2xl font-heading text-white mb-6">Strategic Partnerships</h2>
-                      <p className="text-gray-300 font-body leading-relaxed">
+                      <h2 className="text-2xl font-jakarta font-semibold text-white mb-6">Strategic Partnerships</h2>
+                      <p className="text-gray-300 font-jakarta leading-relaxed">
                         Connect with our team to explore how Altura Health can transform your healthcare initiatives through strategic policy implementation and clinical excellence.
                       </p>
                     </div>
@@ -61,8 +61,8 @@ const Contact = () => {
                           <Mail className="w-5 h-5 text-emerald-400" />
                         </div>
                         <div>
-                          <p className="text-sm text-gray-400 font-body">Email</p>
-                          <a href="mailto:alturahealth@outlook.com" className="text-white font-body hover:text-emerald-400 transition-colors">
+                          <p className="text-sm text-gray-400 font-jakarta">Email</p>
+                          <a href="mailto:alturahealth@outlook.com" className="text-white font-jakarta hover:text-emerald-400 transition-colors">
                             alturahealth@outlook.com
                           </a>
                         </div>
@@ -73,8 +73,8 @@ const Contact = () => {
                           <MapPin className="w-5 h-5 text-emerald-400" />
                         </div>
                         <div>
-                          <p className="text-sm text-gray-400 font-body">Location</p>
-                          <p className="text-white font-body">Nairobi, Kenya</p>
+                          <p className="text-sm text-gray-400 font-jakarta">Location</p>
+                          <p className="text-white font-jakarta">Nairobi, Kenya</p>
                         </div>
                       </div>
 
@@ -83,8 +83,8 @@ const Contact = () => {
                           <Phone className="w-5 h-5 text-emerald-400" />
                         </div>
                         <div>
-                          <p className="text-sm text-gray-400 font-body">Phone</p>
-                          <p className="text-white font-body">+254 XXX XXX XXX</p>
+                          <p className="text-sm text-gray-400 font-jakarta">Phone</p>
+                          <p className="text-white font-jakarta">+254 XXX XXX XXX</p>
                         </div>
                       </div>
                     </div>
@@ -95,7 +95,7 @@ const Contact = () => {
                 <div className="md:col-span-3 p-8">
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-body">
+                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
                         Full Name
                       </label>
                       <input
@@ -103,14 +103,14 @@ const Contact = () => {
                         name="fullName"
                         value={formData.fullName}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all font-body text-base"
+                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all font-jakarta text-base"
                         placeholder="Enter your full name"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-body">
+                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
                         Organization Type
                       </label>
                       <select
@@ -130,7 +130,7 @@ const Contact = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-body">
+                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
                         Strategic Focus
                       </label>
                       <select
@@ -150,7 +150,7 @@ const Contact = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-body">
+                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
                         Message
                       </label>
                       <textarea
@@ -158,7 +158,7 @@ const Contact = () => {
                         value={formData.message}
                         onChange={handleChange}
                         rows={4}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all font-body resize-none text-base"
+                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all font-jakarta resize-none text-base"
                         placeholder="Tell us about your strategic needs..."
                         required
                       />

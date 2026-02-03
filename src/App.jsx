@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ui/ScrollToTop';
 import Home from './pages/Home';
@@ -27,6 +27,8 @@ function App() {
         <Route path="/contact" element={<Layout />}>
           <Route index element={<Contact />} />
         </Route>
+        {/* Catch-all route for any undefined paths */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );

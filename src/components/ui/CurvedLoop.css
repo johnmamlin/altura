@@ -1,45 +1,63 @@
-.curved-loop-container {
+.curved-loop-jacket {
   width: 100%;
-  height: 150px;
-  overflow: hidden;
-  position: relative;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 .curved-loop-svg {
+  user-select: none;
   width: 100%;
   height: 100%;
+  overflow: visible;
   display: block;
-}
-
-.curved-loop-text {
   font-size: 3rem;
-  font-weight: 600;
-  fill: rgba(255, 255, 255, 0.4);
-  animation: marquee 20s linear infinite;
-  text-anchor: middle;
-  dominant-baseline: middle;
+  fill: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(-50%);
+/* Responsive adjustments - make it MASSIVE on smaller screens */
+@media (max-width: 1024px) {
+  .curved-loop-svg {
+    font-size: 4.5rem;
   }
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
-  .curved-loop-text {
-    font-size: 2rem;
+  .curved-loop-jacket {
+    height: 130px;
   }
+  
+  .curved-loop-svg {
+    font-size: 6rem;
+  }
+}
 
-  .curved-loop-text-duplicate {
-    font-size: 2rem;
+@media (max-width: 480px) {
+  .curved-loop-jacket {
+    height: 120px;
+  }
+  
+  .curved-loop-svg {
+    font-size: 8rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .curved-loop-jacket {
+    height: 110px;
+  }
+  
+  .curved-loop-svg {
+    font-size: 10rem;
   }
 }

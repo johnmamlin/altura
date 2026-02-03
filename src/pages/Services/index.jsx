@@ -27,7 +27,7 @@ const Services = () => {
       color: "blue",
       features: ["Policy Formulation", "Government Relations", "Strategic Planning"],
       hasBackground: true,
-      backgroundImage: "http://googleusercontent.com/image_collection/image_retrieval/17046469627179620155_0"
+      backgroundImage: "/altura-strategies/images/service-strategy.jpg"
     },
     {
       id: 2,
@@ -37,7 +37,7 @@ const Services = () => {
       color: "green",
       features: ["EMR Systems", "Digital Health", "Telemedicine"],
       hasBackground: true,
-      backgroundImage: "http://googleusercontent.com/image_collection/image_retrieval/9316131957169402225_0"
+      backgroundImage: "/altura-strategies/images/service-training.jpg"
     },
     {
       id: 3,
@@ -46,7 +46,7 @@ const Services = () => {
       icon: <Users className="w-6 h-6" />,
       color: "blue",
       features: ["Primary Health Care", "Workforce Training", "System Strengthening"],
-      backgroundImage: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2000",
+      backgroundImage: "/altura-strategies/images/service-wellness.jpg",
       hasBackground: true
     }
   ];
@@ -82,7 +82,7 @@ const Services = () => {
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
             Strategic Solutions
           </h1>
-          <p className="text-xl text-gray-300 font-body leading-relaxed max-w-3xl mx-auto">
+          <p className="text-xl text-gray-300 font-jakarta leading-relaxed max-w-3xl mx-auto">
             Comprehensive healthcare solutions designed to transform delivery systems across Africa through
             innovative technology and strategic public health initiatives.
           </p>
@@ -150,7 +150,7 @@ const Services = () => {
 
       {/* SPECIALIZED SERVICES SECTION */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-24">
-        <h2 className="text-3xl md:text-4xl font-heading text-white mb-12 text-center leading-relaxed">
+        <h2 className="text-3xl md:text-4xl font-jakarta font-bold text-white mb-12 text-center leading-relaxed">
           Specialized Services
         </h2>
 
@@ -165,21 +165,21 @@ const Services = () => {
                         {service.icon}
                       </div>
                     </div>
-                    <h3 className="text-lg md:text-xl font-heading text-white truncate">{service.title}</h3>
+                    <h3 className="text-lg md:text-xl font-jakarta font-semibold text-white truncate">{service.title}</h3>
                   </div>
                   <div className="flex flex-shrink-0 flex-wrap gap-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-button ${service.color === 'blue' ? 'bg-blue-500/10 text-blue-300' : 'bg-green-500/10 text-green-300'
+                    <span className={`px-3 py-1 rounded-full text-xs font-jakarta font-medium ${service.color === 'blue' ? 'bg-blue-500/10 text-blue-300' : 'bg-green-500/10 text-green-300'
                       }`}>
                       {service.color === 'blue' ? 'Health' : 'Technology'}
                     </span>
-                    <span className={`px-3 py-1 rounded-full text-xs font-button ${service.color === 'blue' ? 'bg-green-500/10 text-green-300' : 'bg-blue-500/10 text-blue-300'
+                    <span className={`px-3 py-1 rounded-full text-xs font-jakarta font-medium ${service.color === 'blue' ? 'bg-green-500/10 text-green-300' : 'bg-blue-500/10 text-blue-300'
                       }`}>
                       {service.color === 'blue' ? 'Promotion' : 'Access'}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-gray-300 leading-[1.7] font-body mb-6 break-words">
+                <p className="text-gray-300 leading-[1.7] font-jakarta mb-6 break-words">
                   {service.description}
                 </p>
 
@@ -188,7 +188,7 @@ const Services = () => {
                     to="/contact"
                     className="flex items-center gap-2 text-blue-400 group-hover:translate-x-1 transition-transform whitespace-nowrap"
                   >
-                    <span className="text-sm font-button">Start Partnership</span>
+                    <span className="text-sm font-jakarta font-medium">Start Partnership</span>
                     <ArrowUpRight className="w-4 h-4 flex-shrink-0" />
                   </Link>
                 </div>
