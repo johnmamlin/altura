@@ -1,14 +1,48 @@
-import { useState } from 'react';
-import { MapPin, Mail, Phone, ArrowUpRight } from 'lucide-react';
-import GlassSurface from '../../components/ui/GlassSurface';
+import { useState, useRef, useEffect } from 'react';
+import { MapPin, Mail, Phone, Calendar, Clock, User, Building, ChevronDown, Check } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     fullName: '',
-    organizationType: '',
-    strategicFocus: '',
-    message: ''
+    email: '',
+    phone: '',
+    organization: '',
+    serviceType: '',
+    preferredDate: '',
+    preferredTime: '',
+    notes: ''
   });
+
+  const [showServiceDropdown, setShowServiceDropdown] = useState(false);
+  const [showTimeDropdown, setShowTimeDropdown] = useState(false);
+  const serviceDropdownRef = useRef(null);
+  const timeDropdownRef = useRef(null);
+
+  const services = [
+    { id: 'consultation', label: 'Strategy Consultation', duration: '60 min', price: 'Free' },
+    { id: 'policy', label: 'Policy Review', duration: '90 min', price: 'Custom' },
+    { id: 'implementation', label: 'Implementation Planning', duration: '2 hrs', price: 'Custom' },
+    { id: 'training', label: 'Team Training', duration: 'Half day', price: 'Custom' }
+  ];
+
+  const timeSlots = [
+    '09:00 AM', '10:00 AM', '11:00 AM', 
+    '02:00 PM', '03:00 PM', '04:00 PM'
+  ];
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (serviceDropdownRef.current && !serviceDropdownRef.current.contains(event.target)) {
+        setShowServiceDropdown(false);
+      }
+      if (timeDropdownRef.current && !timeDropdownRef.current.contains(event.target)) {
+        setShowTimeDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -17,164 +51,304 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
+  const selectService = (service) => {
+    setFormData({ ...formData, serviceType: service.id });
+    setShowServiceDropdown(false);
   };
 
+  const selectTime = (time) => {
+    setFormData({ ...formData, preferredTime: time });
+    setShowTimeDropdown(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Booking submitted:', formData);
+  };
+
+  const selectedService = services.find(s => s.id === formData.serviceType);
+
   return (
-    <div className="relative min-h-screen overflow-hidden font-jakarta">
-      {/* Nairobi Skyline Background */}
-      <div className="absolute inset-0">
-        <img
-          src="/altura-strategies/images/nairobi-skyline.jpg"
-          alt="Nairobi Skyline"
-          className="w-full h-full object-cover opacity-40"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-950/90 to-zinc-950/95" />
+    <div className="min-h-screen bg-slate-950 font-sans">
+      
+      {/* Header Section - Better integrated */}
+      <div className="bg-linear-to-br from-teal-900 via-cyan-900 to-teal-950 px-4 pt-12 pb-24">
+        <div className="max-w-lg mx-auto text-center">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
+            Book a Consultation
+          </h1>
+          <p className="text-cyan-100/80 text-base font-normal">
+            Schedule your strategic healthcare session with our team
+          </p>
+        </div>
       </div>
 
-      {/* Centered Flex Container */}
-      <div className="min-h-[80vh] flex items-center justify-center pt-24">
-        <div className="w-full max-w-4xl">
-          {/* Glass Card with Moving Border Glow */}
-          <div className="relative">
-            {/* Moving Border Gradient */}
-            <div className="absolute inset-0 rounded-[32px] bg-gradient-to-r from-blue-500 via-green-500 to-blue-500 opacity-30 blur-sm animate-pulse"></div>
+      {/* Form Container - Overlapping header */}
+      <div className="max-w-xl mx-auto px-4 -mt-16 relative z-10 pb-12">
+        <div className="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden">
+          
+          {/* Progress Steps */}
+          <div className="flex bg-slate-950/50">
+            <div className="flex-1 py-4 text-center border-b-2 border-teal-500 bg-slate-900/50">
+              <span className="text-teal-400 text-xs font-semibold uppercase tracking-wider">1. Details</span>
+            </div>
+            <div className="flex-1 py-4 text-center border-b-2 border-slate-800">
+              <span className="text-slate-500 text-xs font-semibold uppercase tracking-wider">2. Review</span>
+            </div>
+          </div>
 
-            <GlassSurface className="relative overflow-hidden rounded-[32px] border border-white/20">
-              <div className="grid md:grid-cols-5 gap-0">
-                {/* Left Panel - 40%: Dark Emerald Contact Details */}
-                <div className="md:col-span-2 bg-emerald-950/50 p-8 border-r border-white/10">
-                  <div className="space-y-8">
-                    <div>
-                      <h2 className="text-2xl font-jakarta font-semibold text-white mb-6">Strategic Partnerships</h2>
-                      <p className="text-gray-300 font-jakarta leading-relaxed">
-                        Connect with our team to explore how Altura Health can transform your healthcare initiatives through strategic policy implementation and clinical excellence.
-                      </p>
-                    </div>
-
-                    <div className="space-y-6">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-full bg-emerald-500/20">
-                          <Mail className="w-5 h-5 text-emerald-400" />
-                        </div>
-                        <div>
-                          <p className="text-sm text-gray-400 font-jakarta">Email</p>
-                          <a href="mailto:alturahealth@outlook.com" className="text-white font-jakarta hover:text-emerald-400 transition-colors">
-                            alturahealth@outlook.com
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-full bg-emerald-500/20">
-                          <MapPin className="w-5 h-5 text-emerald-400" />
-                        </div>
-                        <div>
-                          <p className="text-sm text-gray-400 font-jakarta">Location</p>
-                          <p className="text-white font-jakarta">Nairobi, Kenya</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-full bg-emerald-500/20">
-                          <Phone className="w-5 h-5 text-emerald-400" />
-                        </div>
-                        <div>
-                          <p className="text-sm text-gray-400 font-jakarta">Phone</p>
-                          <p className="text-white font-jakarta">+254 XXX XXX XXX</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+          <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+            
+            {/* Personal Info Section */}
+            <div className="space-y-5">
+              <div className="flex items-center gap-2 text-slate-200 font-semibold mb-4">
+                <div className="w-8 h-8 rounded-lg bg-teal-500/10 flex items-center justify-center">
+                  <User className="w-4 h-4 text-teal-400" />
                 </div>
+                <span>Personal Information</span>
+              </div>
 
-                {/* Right Panel - 60%: Form Fields */}
-                <div className="md:col-span-3 p-8">
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
-                        Full Name
-                      </label>
-                      <input
-                        type="text"
-                        name="fullName"
-                        value={formData.fullName}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all font-jakarta text-base"
-                        placeholder="Enter your full name"
-                        required
-                      />
-                    </div>
+              {/* Full Name */}
+              <div>
+                <label className="block text-slate-400 text-sm font-medium mb-2">
+                  Full Name <span className="text-teal-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="fullName"
+                  value={formData.fullName}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 transition-all"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
-                        Organization Type
-                      </label>
-                      <select
-                        name="organizationType"
-                        value={formData.organizationType}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-blue-400 focus:bg-zinc-800 transition-all font-body text-base"
-                        required
-                      >
-                        <option value="" className="bg-zinc-900">Select organization type</option>
-                        <option value="government" className="bg-zinc-900">Government Agency</option>
-                        <option value="ngo" className="bg-zinc-900">NGO/Non-Profit</option>
-                        <option value="private" className="bg-zinc-900">Private Healthcare</option>
-                        <option value="tech" className="bg-zinc-900">Health Technology</option>
-                        <option value="other" className="bg-zinc-900">Other</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
-                        Strategic Focus
-                      </label>
-                      <select
-                        name="strategicFocus"
-                        value={formData.strategicFocus}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-xl text-white focus:outline-none focus:border-blue-400 focus:bg-zinc-800 transition-all font-body text-base"
-                        required
-                      >
-                        <option value="" className="bg-zinc-900">Select area of interest</option>
-                        <option value="policy" className="bg-zinc-900">Policy Formulation</option>
-                        <option value="health-tech" className="bg-zinc-900">Health Technology</option>
-                        <option value="capacity" className="bg-zinc-900">Capacity Building</option>
-                        <option value="supply-chain" className="bg-zinc-900">Supply Chain Linkages</option>
-                        <option value="comprehensive" className="bg-zinc-900">Comprehensive Partnership</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2 font-jakarta">
-                        Message
-                      </label>
-                      <textarea
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        rows={4}
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all font-jakarta resize-none text-base"
-                        placeholder="Tell us about your strategic needs..."
-                        required
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full px-6 py-4 bg-gradient-to-r from-emerald-500 to-blue-500 text-white font-button rounded-xl hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3 shadow-xl min-h-[48px]"
-                    >
-                      Send Strategic Inquiry
-                      <ArrowUpRight className="w-5 h-5" />
-                    </button>
-                  </form>
+              {/* Email & Phone Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-slate-400 text-sm font-medium mb-2">
+                    Email <span className="text-teal-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 transition-all"
+                    placeholder="you@company.com"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-400 text-sm font-medium mb-2">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 transition-all"
+                    placeholder="+254 700 000 000"
+                  />
                 </div>
               </div>
-            </GlassSurface>
+
+              {/* Organization */}
+              <div>
+                <label className="block text-slate-400 text-sm font-medium mb-2">
+                  Organization / Company
+                </label>
+                <div className="relative">
+                  <Building className="absolute left-4 top-3.5 w-5 h-5 text-slate-500" />
+                  <input
+                    type="text"
+                    name="organization"
+                    value={formData.organization}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 transition-all"
+                    placeholder="Your organization name"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="h-px bg-slate-800" />
+
+            {/* Service Selection */}
+            <div className="space-y-5">
+              <div className="flex items-center gap-2 text-slate-200 font-semibold mb-4">
+                <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                  <Calendar className="w-4 h-4 text-cyan-400" />
+                </div>
+                <span>Service Details</span>
+              </div>
+
+              {/* Custom Service Dropdown */}
+              <div className="relative" ref={serviceDropdownRef}>
+                <label className="block text-slate-400 text-sm font-medium mb-2">
+                  Select Service <span className="text-teal-500">*</span>
+                </label>
+                
+                {/* Dropdown Trigger */}
+                <button
+                  type="button"
+                  onClick={() => setShowServiceDropdown(!showServiceDropdown)}
+                  className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-left flex items-center justify-between focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/10 transition-all hover:border-slate-600"
+                >
+                  <span className={selectedService ? 'text-white' : 'text-slate-500'}>
+                    {selectedService ? selectedService.label : 'Choose a service...'}
+                  </span>
+                  <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-200 ${showServiceDropdown ? 'rotate-180' : ''}`} />
+                </button>
+
+                {/* Dropdown Menu */}
+                {showServiceDropdown && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl z-50 overflow-hidden max-h-64 overflow-y-auto">
+                    {services.map((service) => (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => selectService(service)}
+                        className={`w-full px-4 py-4 flex items-center justify-between text-left hover:bg-slate-800 transition-colors border-b border-slate-800 last:border-0 ${
+                          formData.serviceType === service.id ? 'bg-teal-500/10 border-l-2 border-l-teal-500' : ''
+                        }`}
+                      >
+                        <div className="flex-1">
+                          <p className="text-white text-sm font-medium mb-0.5">{service.label}</p>
+                          <p className="text-slate-500 text-xs">{service.duration}</p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="text-cyan-400 text-xs font-semibold bg-cyan-500/10 px-2 py-1 rounded-full">
+                            {service.price}
+                          </span>
+                          {formData.serviceType === service.id && (
+                            <Check className="w-4 h-4 text-teal-400" />
+                          )}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Date & Time - Fixed Layout */}
+              <div className="grid grid-cols-2 gap-4">
+                {/* Date Input */}
+                <div>
+                  <label className="block text-slate-400 text-sm font-medium mb-2">
+                    Preferred Date <span className="text-teal-500">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    name="preferredDate"
+                    value={formData.preferredDate}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/10 transition-all"
+                    required
+                  />
+                </div>
+
+                {/* FIXED: Custom Time Dropdown (replaces native select) */}
+                <div className="relative" ref={timeDropdownRef}>
+                  <label className="block text-slate-400 text-sm font-medium mb-2">
+                    Time <span className="text-teal-500">*</span>
+                  </label>
+                  
+                  {/* Time Dropdown Trigger */}
+                  <button
+                    type="button"
+                    onClick={() => setShowTimeDropdown(!showTimeDropdown)}
+                    className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-left flex items-center justify-between focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/10 transition-all hover:border-slate-600"
+                  >
+                    <span className={formData.preferredTime ? 'text-white' : 'text-slate-500'}>
+                      {formData.preferredTime || 'Select time'}
+                    </span>
+                    <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-200 ${showTimeDropdown ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {/* Time Dropdown Menu - Same styling as service dropdown */}
+                  {showTimeDropdown && (
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl z-50 overflow-hidden">
+                      {timeSlots.map((time) => (
+                        <button
+                          key={time}
+                          type="button"
+                          onClick={() => selectTime(time)}
+                          className={`w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800 transition-colors border-b border-slate-800 last:border-0 ${
+                            formData.preferredTime === time ? 'bg-teal-500/10 border-l-2 border-l-teal-500' : ''
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <Clock className={`w-4 h-4 ${formData.preferredTime === time ? 'text-teal-400' : 'text-slate-500'}`} />
+                            <span className="text-white text-sm font-medium">{time}</span>
+                          </div>
+                          {formData.preferredTime === time && (
+                            <Check className="w-4 h-4 text-teal-400" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div className="h-px bg-slate-800" />
+
+            {/* Notes */}
+            <div>
+              <label className="block text-slate-400 text-sm font-medium mb-2">
+                Additional Notes
+              </label>
+              <textarea
+                name="notes"
+                value={formData.notes}
+                onChange={handleChange}
+                rows={4}
+                className="w-full px-4 py-3.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 transition-all resize-none"
+                placeholder="Tell us about your specific needs or questions..."
+              />
+            </div>
+
+            {/* Submit Button */}
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="w-full py-4 bg-linear-to-r from-teal-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-teal-500 hover:to-cyan-500 transition-all duration-300 shadow-lg shadow-teal-500/25 active:scale-[0.98] flex items-center justify-center gap-2"
+              >
+                <span>Confirm Booking</span>
+                <Check className="w-5 h-5" />
+              </button>
+              <p className="text-center text-slate-500 text-xs mt-4">
+                You'll receive a confirmation email within 5 minutes
+              </p>
+            </div>
+          </form>
+        </div>
+
+        {/* Contact Info Cards */}
+        <div className="mt-8 grid grid-cols-3 gap-3">
+          <a href="mailto:alturahealth@outlook.com" className="flex flex-col items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-teal-500/30 hover:bg-slate-900 transition-all group">
+            <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center mb-2 group-hover:bg-teal-500/20 transition-colors">
+              <Mail className="w-5 h-5 text-teal-400" />
+            </div>
+            <span className="text-slate-400 text-xs group-hover:text-slate-300">Email Us</span>
+          </a>
+          <div className="flex flex-col items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800">
+            <div className="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center mb-2">
+              <Phone className="w-5 h-5 text-cyan-400" />
+            </div>
+            <span className="text-slate-400 text-xs">Call Us</span>
+          </div>
+          <div className="flex flex-col items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800">
+            <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center mb-2">
+              <MapPin className="w-5 h-5 text-teal-400" />
+            </div>
+            <span className="text-slate-400 text-xs">Nairobi</span>
           </div>
         </div>
       </div>

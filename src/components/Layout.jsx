@@ -1,191 +1,363 @@
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import LightRays from './ui/LightRays';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import MobileMenu from './ui/MobileMenu';
-import { Menu } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Menu, Mail, MapPin, ChevronDown, ArrowRight } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 
 const Layout = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [hoveredItem, setHoveredItem] = useState(null);
+  const dropdownRef = useRef(null);
 
   const navItems = [
-    { label: 'Overview', href: '/' },
-    { label: 'Our Legacy', href: '/about' },
-    { label: 'Strategic Pillars', href: '/services' },
-    { label: 'Policy Insights', href: '/docs' },
-    { label: 'Inquiries', href: '/contact' }
+    { 
+      label: 'Overview', 
+      href: '/',
+      submenu: [
+        { label: 'Our Core Values', href: '/#our-core-values' },
+        { label: 'Strategic Focus Areas', href: '/#strategic-focus-areas' },
+        { label: 'Recent Events', href: '/#recent-events' }
+      ]
+    },
+    { 
+      label: 'About', 
+      href: '/about',
+      submenu: [
+        { label: 'Dr. Oda Conny Mirimo', href: '/about#founder-profile' },
+        { label: 'The Journey', href: '/about#the-journey' },
+        { label: 'Our Values', href: '/about#our-values' }
+      ]
+    },
+    { 
+      label: 'Services', 
+      href: '/services',
+      submenu: [
+        { label: 'Strategy & Policy', href: '/services#strategy-policy' },
+        { label: 'Health Technology', href: '/services#health-technology' },
+        { label: 'Medical Products & Technologies', href: '/services#medical-products' },
+        { label: 'Capacity Building', href: '/services#capacity-building' }
+      ]
+    },
+    { 
+      label: 'Resources', 
+      href: '/docs',
+      submenu: [
+        { label: 'Implementation Resources', href: '/docs#implementation-resources' },
+        { label: 'Case Studies', href: '/docs#case-studies' },
+        { label: 'Technical Support', href: '/docs#technical-support' }
+      ]
+    },
+    { 
+      label: 'Contact', 
+      href: '/contact'
+    }
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Handle dropdown item click
+  const handleDropdownItemClick = (e) => {
+    e.preventDefault();
+    const href = e.currentTarget.getAttribute('href');
+    setOpenDropdown(null);
+    navigate(href);
+  };
+
   return (
-    <div className="flex flex-col min-h-screen relative font-jakarta">
-      {/* LightRays Background - Simplified */}
-      <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 1 }}>
-        <LightRays
-          raysOrigin="top-center"
-          raysColor="#3b82f6"  // Blue only
-          raysSpeed={0.5}
-          lightSpread={0.3}
-          rayLength={2}
-          followMouse={true}
-          mouseInfluence={0.1}
-          noiseAmount={0.05}
-          distortion={0.02}
-          pulsating={true}
-          fadeDistance={1.0}
-          saturation={1.0}
-        />
-      </div>
-
-      {/* Premium Grain Texture Overlay - 0.04 opacity */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.04] z-[2]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3Cfilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E")`,
-          mixBlendMode: 'multiply'
-        }}>
-      </div>
-
-      {/* Professional Glass Navbar - Unified Brand Mark */}
-      <nav className={`fixed top-6 left-1/2 -translate-x-1/2 z-[150] px-4 sm:px-8 py-3 
-                bg-white/5 border border-white/10 backdrop-blur-md 
-                rounded-full flex items-center gap-4 sm:gap-8 shadow-2xl transition-all duration-300 ${scrolled ? 'border-white/20' : 'border-white/10'
-        }`}>
-        {/* Unified ALTURA Wordmark */}
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <span className="font-jakarta text-white text-2xl sm:text-3xl font-extrabold tracking-tighter">
-            ALTURA
-          </span>
+    <div className="flex flex-col min-h-screen bg-slate-950 font-sans">
+      
+      {/* TOP BAR */}
+      <div className="bg-linear-to-r from-teal-900 via-cyan-900 to-teal-900 text-white py-2 px-4 relative z-50">
+        <div className="max-w-7xl mx-auto flex justify-between items-center text-xs">
+          <div className="flex items-center gap-6">
+            <a href="mailto:alturahealth@outlook.com" className="flex items-center gap-2 hover:text-cyan-300 transition-colors duration-200">
+              <Mail className="w-3 h-3" />
+              <span className="hidden sm:inline">alturahealth@outlook.com</span>
+            </a>
+            <span className="flex items-center gap-2 text-cyan-100/80">
+              <MapPin className="w-3 h-3" />
+              <span className="hidden sm:inline">Nairobi, Kenya</span>
+            </span>
+          </div>
+          <div className="text-cyan-200/60 text-[10px] uppercase tracking-widest hidden sm:block">
+            Healthcare Strategy & Policy
+          </div>
         </div>
+      </div>
 
-        {/* Desktop Nav Links - Visible on Medium and Up */}
-        <div className="hidden sm:flex gap-6 text-sm font-nav">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              className={`relative transition-all duration-300 min-h-[48px] flex items-center ${location.pathname === item.href
-                ? 'text-white'
-                : 'text-gray-400 hover:text-white'
-                }`}
-            >
-              {item.label}
-              {location.pathname === item.href && (
-                <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-white rounded-full"></span>
-              )}
-              {/* Subtle white glow on hover */}
-              <span className="absolute inset-0 rounded-lg opacity-0 hover:opacity-20 transition-opacity bg-white blur-sm"></span>
+      {/* MAIN NAVIGATION */}
+      <header className={`sticky top-0 z-40 transition-all duration-300 ${
+        scrolled ? 'bg-slate-950/95 backdrop-blur-md shadow-lg shadow-cyan-900/10' : 'bg-slate-950'
+      }`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <nav className="flex items-center justify-between h-20">
+            
+            {/* LOGO */}
+            <Link to="/" className="flex items-center group mr-4">
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo3.png`}
+                alt="Altura Logo"
+                className="w-48 h-48 object-contain filter brightness-110 contrast-110"
+              />
             </Link>
-          ))}
+
+            {/* DESKTOP NAV */}
+            <div className="hidden lg:flex items-center gap-1" ref={dropdownRef}>
+              {navItems.map((item) => (
+                <div 
+                  key={item.href} 
+                  className="relative group"
+                  onMouseEnter={() => item.submenu && setOpenDropdown(item.label)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
+                  <Link
+                    to={item.href}
+                    className={`relative text-sm font-medium transition-colors duration-200 py-2 px-4 flex items-center gap-2 rounded-lg ${
+                      location.pathname === item.href 
+                        ? 'text-cyan-400 bg-slate-800/20' 
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800/20'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {item.submenu && (
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${
+                        openDropdown === item.label ? 'rotate-180' : ''
+                      }`} />
+                    )}
+                  </Link>
+
+                  {/* FULL-WIDTH DROPDOWN MENU */}
+                  {item.submenu && (
+                    <div
+                      className={`absolute left-1/2 transform -translate-x-1/2 mt-2 w-screen max-w-7xl bg-slate-900/98 backdrop-blur-xl border-b border-slate-700/40 shadow-2xl shadow-black/60 overflow-hidden transition-all duration-300 origin-top ${
+                        openDropdown === item.label
+                          ? 'opacity-100 visible scale-y-100 translate-y-0 pointer-events-auto'
+                          : 'opacity-0 invisible scale-y-95 -translate-y-2 pointer-events-none'
+                      }`}
+                      style={{
+                        transition: 'all 300ms cubic-bezier(0.16, 1, 0.3, 1)',
+                        left: '50%'
+                      }}
+                    >
+                      <div className="px-4 sm:px-6 py-8">
+                        <div className="max-w-7xl mx-auto">
+                          {/* Dropdown Header */}
+                          <div className="mb-6 pb-4 border-b border-slate-700/30">
+                            <div className="flex items-center gap-3">
+                              {item.icon && <span className="text-2xl">{item.icon}</span>}
+                              <h3 className="text-lg font-bold text-white">{item.label}</h3>
+                            </div>
+                          </div>
+
+                          {/* Dropdown Items Grid */}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {item.submenu.map((subitem, index) => (
+                              <a
+                                key={subitem.label}
+                                href={subitem.href}
+                                onClick={handleDropdownItemClick}
+                                onMouseEnter={() => setHoveredItem(index)}
+                                onMouseLeave={() => setHoveredItem(null)}
+                                className={`group block p-4 rounded-lg transition-all duration-200 relative ${
+                                  hoveredItem === index 
+                                    ? 'bg-slate-800/70' 
+                                    : 'hover:bg-slate-800/40'
+                                }`}
+                              >
+                                <div className="flex items-start gap-4">
+                                  <span className="text-3xl transition-transform duration-200 group-hover:scale-110">
+                                    {subitem.icon}
+                                  </span>
+                                  <div className="flex-1 min-w-0">
+                                    <p className={`text-sm font-semibold transition-colors duration-200 mb-1 ${
+                                      hoveredItem === index ? 'text-cyan-400' : 'text-slate-300 group-hover:text-white'
+                                    }`}>
+                                      {subitem.label}
+                                    </p>
+                                    <p className="text-xs text-slate-500 group-hover:text-slate-400 transition-colors">
+                                      Explore more
+                                    </p>
+                                  </div>
+                                  <ArrowRight className={`w-4 h-4 flex-shrink-0 mt-1 transition-all duration-200 ${
+                                    hoveredItem === index 
+                                      ? 'text-cyan-400 translate-x-1 opacity-100' 
+                                      : 'text-slate-600 -translate-x-1 opacity-0'
+                                  }`} />
+                                </div>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* CTA BUTTON */}
+            <div className="hidden lg:block ml-4">
+              <Link
+                to="/contact"
+                className="px-6 py-2.5 bg-linear-to-r from-teal-600 to-cyan-600 text-white text-sm font-semibold rounded-lg hover:from-teal-500 hover:to-cyan-500 transition-all duration-300 shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 hover:scale-105"
+              >
+                Get in Touch
+              </Link>
+            </div>
+
+            {/* MOBILE MENU BUTTON */}
+            <button
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="lg:hidden p-2 rounded-lg bg-slate-800/50 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors duration-200"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+          </nav>
         </div>
+      </header>
 
-        {/* Mobile Menu Button - Only on Small Screens */}
-        <button
-          onClick={() => setIsMobileMenuOpen(true)}
-          className="sm:hidden p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center"
-        >
-          <Menu className="w-5 h-5 text-white" />
-        </button>
-      </nav>
-
-      {/* Mobile Menu */}
-      <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
-
-      {/* Main Content - THIS IS THE KEY FIX */}
-      <main className="flex-grow pt-24 pb-8 relative z-30">
-        <Outlet />
+      {/* MAIN CONTENT */}
+      <main className="flex-grow relative">
+        <div className="fixed inset-0 bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 pointer-events-none" />
+        <div className="relative z-10">
+          <Outlet />
+        </div>
       </main>
 
-      {/* MASSIVE INSTITUTIONAL FOOTER - The Anchor */}
-      <footer className="relative z-[100] w-full bg-[#09090b] border-t border-white/5">
-        {/* Grain Texture Background */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3Cfilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E")`,
-            mixBlendMode: 'multiply'
-          }}>
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-16">
-          {/* 4-Column Architecture */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-            {/* Column 1: Identity */}
-            <div className="space-y-4">
+      {/* FOOTER */}
+      <footer className="bg-slate-950 border-t border-slate-800 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            
+            {/* Brand Column */}
+            <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <span className="font-jakarta text-white text-2xl font-extrabold tracking-tighter">
-                  ALTURA
-                </span>
+                <div className="w-10 h-10 bg-linear-to-br from-teal-500 to-cyan-600 rounded-lg flex items-center justify-center">
+                  <img 
+                    src={`${import.meta.env.BASE_URL}images/logo.png`} 
+                    alt="" 
+                    className="w-6 h-6 object-contain brightness-0 invert" 
+                  />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-white">ALTURA</div>
+                  <div className="text-[10px] text-teal-400 uppercase tracking-wider">Health Strategies</div>
+                </div>
               </div>
-              <p className="text-gray-400 text-sm font-body leading-relaxed">
-                Advancing African Healthcare
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Advancing African healthcare through strategic policy implementation, technology integration, and clinical excellence.
               </p>
-              <p className="text-gray-500 text-xs font-body">
-                Reg: PVT-PQ1ALR62
-              </p>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-teal-500/10 border border-teal-500/20 rounded-full">
+                <div className="w-1.5 h-1.5 bg-teal-400 rounded-full animate-pulse" />
+                <span className="text-[10px] text-teal-400 font-mono uppercase tracking-wider">Reg: PVT-PQ1ALR62</span>
+              </div>
             </div>
 
-            {/* Column 2: Strategic Pillars */}
-            <div className="space-y-4">
-              <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Strategic Pillars</h3>
-              <ul className="space-y-2">
-                <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Policy Formulation</a></li>
-                <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Health Technology</a></li>
-                <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Supply Chain</a></li>
-                <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Linkages</a></li>
+            {/* Strategic Pillars */}
+            <div>
+              <h4 className="text-white font-semibold mb-6 flex items-center gap-2">
+                <span className="w-8 h-px bg-linear-to-r from-teal-500 to-transparent" />
+                Strategic Pillars
+              </h4>
+              <ul className="space-y-3">
+                {['Policy Formulation', 'Health Technology', 'Medical Supply Chain', 'Clinical Linkages'].map((item) => (
+                  <li key={item}>
+                    <a href="#" className="text-slate-400 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2 group">
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-cyan-400 transition-colors" />
+                      {item}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Column 3: Quick Links */}
-            <div className="space-y-4">
-              <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Quick Links</h3>
-              <ul className="space-y-2">
-                <li><Link to="/" className="text-gray-400 hover:text-white text-sm transition-colors">Overview</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white text-sm transition-colors">Our Legacy</Link></li>
-                <li><Link to="/docs" className="text-gray-400 hover:text-white text-sm transition-colors">Policy Insights</Link></li>
-                <li><Link to="/contact" className="text-gray-400 hover:text-white text-sm transition-colors">Inquiries</Link></li>
+            {/* Quick Links */}
+            <div>
+              <h4 className="text-white font-semibold mb-6 flex items-center gap-2">
+                <span className="w-8 h-px bg-linear-to-r from-cyan-500 to-transparent" />
+                Quick Links
+              </h4>
+              <ul className="space-y-3">
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    <Link 
+                      to={item.href} 
+                      className="text-slate-400 hover:text-white text-sm transition-colors flex items-center gap-2 group"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-white transition-colors" />
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Column 4: Inquiries */}
-            <div className="space-y-4">
-              <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Inquiries</h3>
-              <div className="space-y-2">
-                <a href="mailto:alturahealth@outlook.com" className="text-gray-400 hover:text-white text-sm transition-colors block">
-                  alturahealth@outlook.com
+            {/* Contact Info */}
+            <div>
+              <h4 className="text-white font-semibold mb-6 flex items-center gap-2">
+                <span className="w-8 h-px bg-linear-to-r from-teal-500 to-cyan-500" />
+                Contact
+              </h4>
+              <div className="space-y-4">
+                <a href="mailto:alturahealth@outlook.com" className="flex items-start gap-3 text-slate-400 hover:text-cyan-400 transition-colors group">
+                  <Mail className="w-4 h-4 mt-0.5 text-teal-500 group-hover:text-cyan-400" />
+                  <span className="text-sm">alturahealth@outlook.com</span>
                 </a>
-                <p className="text-gray-400 text-sm">
-                  Nairobi, Kenya
-                </p>
+                <div className="flex items-start gap-3 text-slate-400">
+                  <MapPin className="w-4 h-4 mt-0.5 text-teal-500" />
+                  <span className="text-sm">Nairobi, Kenya</span>
+                </div>
+                <div className="pt-4">
+                  <Link 
+                    to="/contact"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-teal-400 hover:text-cyan-400 transition-colors"
+                  >
+                    Send us a message
+                    <span className="text-lg">→</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Bottom Bar */}
-          <div className="border-t border-white/10 pt-8 pb-6">
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-gray-500 text-sm font-body">
-                &copy; 2026 Altura Health Strategies Limited
-              </p>
-              <a
-                href="https://johnmamlin.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-gray-400 transition-colors text-sm font-body"
-              >
+          {/* Bottom bar */}
+          <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p className="text-slate-500 text-xs">
+              © 2026 Altura Health Strategies Limited. All rights reserved.
+            </p>
+            <div className="flex items-center gap-6">
+              <a href="#" className="text-slate-500 hover:text-slate-300 text-xs transition-colors">Privacy Policy</a>
+              <a href="#" className="text-slate-500 hover:text-slate-300 text-xs transition-colors">Terms of Service</a>
+              <a href="https://johnmamlin.github.io/" className="text-slate-600 hover:text-teal-400 text-xs transition-colors">
                 Powered by Mamlin
               </a>
             </div>
           </div>
         </div>
       </footer>
+
+      <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
     </div>
   );
 };
