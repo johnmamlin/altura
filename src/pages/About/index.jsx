@@ -77,11 +77,11 @@ const OurLegacy = () => {
 
       {/* Header Section */}
       <div className="relative z-10 pt-24 md:pt-32 pb-12 md:pb-16 text-center px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-4 md:mb-6">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 md:mb-6">
           Our Legacy
         </h1>
         <div className="w-20 h-1 bg-gradient-to-r from-teal-500 to-blue-500 mx-auto mb-6 md:mb-8"></div>
-        <p className="max-w-3xl mx-auto text-gray-300 text-lg md:text-xl leading-relaxed">
+        <p className="max-w-3xl mx-auto text-gray-300 text-base md:text-lg leading-relaxed">
           A journey from clinical excellence to public health leadership, bringing global expertise
           to transform African healthcare delivery.
         </p>
@@ -108,7 +108,7 @@ const OurLegacy = () => {
               {/* Founder Info */}
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
+                  <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-3">
                     Dr. Oda Conny Mirimo
                   </h2>
                   <div className="flex flex-wrap gap-2 mb-6">
@@ -196,11 +196,11 @@ const OurLegacy = () => {
       <div id="the-journey" className="relative z-10 px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
               The Journey
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-teal-500 mx-auto mb-6"></div>
-            <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
+            <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
               From medical training to transformative healthcare leadership
             </p>
           </div>
@@ -231,7 +231,7 @@ const OurLegacy = () => {
                         <span className="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold rounded-lg">
                           {milestone.year}
                         </span>
-                        <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-white">
+                        <h3 className="text-base md:text-lg lg:text-xl font-bold text-white">
                           {milestone.title}
                         </h3>
                       </div>
@@ -247,11 +247,11 @@ const OurLegacy = () => {
         </div>
       </div>
 
-      {/* Our Work in Action - Photo Gallery */}
+      {/* Our Work in Action - Apple Events Style */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 pb-16 md:pb-20 border-t border-white/5 pt-16 md:pt-20">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white mb-4">
               Our Work in Action
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-teal-500 to-blue-500 mx-auto mb-6"></div>
@@ -260,26 +260,51 @@ const OurLegacy = () => {
             </p>
           </div>
 
-          {/* Photo Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {/* Apple-Style Event Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
             {workImages.map((image, index) => (
               <div 
                 key={index}
-                className="group relative aspect-square overflow-hidden rounded-2xl cursor-pointer"
+                className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-[#1d1d1f] border border-white/10 hover:scale-[1.02] transition-all duration-300 cursor-pointer"
                 onClick={() => setSelectedImage(image)}
               >
-                <img 
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
-                {/* Border highlight */}
-                <div className="absolute inset-0 border-2 border-transparent group-hover:border-teal-500/50 rounded-2xl transition-all duration-300"></div>
-                {/* Zoom icon indicator */}
-                <div className="absolute top-3 right-3 w-8 h-8 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <ZoomIn className="w-4 h-4 text-white" />
+                {/* Card Image */}
+                <div className="relative h-3/5 overflow-hidden">
+                  <img 
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover border border-white/5"
+                  />
+                  {/* Subtle overlay for depth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                
+                {/* Card Content */}
+                <div className="p-6 md:p-8">
+                  {/* Date */}
+                  <div className="text-zinc-500 text-xs font-medium mb-2">
+                    {index < 6 ? '2024' : '2025'}
+                  </div>
+                  
+                  {/* Title */}
+                  <h3 className="text-white text-lg md:text-xl font-semibold mb-2 line-clamp-2">
+                    {image.alt}
+                  </h3>
+                  
+                  {/* Description */}
+                  <p className="text-gray-400 text-sm leading-relaxed line-clamp-3 mb-4">
+                    {index < 6 ? 'Healthcare initiative showcasing community engagement and strategic planning' : 'Strategic healthcare delivery with measurable impact'}
+                  </p>
+                  
+                  {/* Call to Action */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#0066cc] text-sm font-medium hover:text-[#0052cc] transition-colors duration-200 cursor-pointer">
+                      View Details →
+                    </span>
+                    <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center">
+                      <ZoomIn className="w-4 h-4 text-white/60" />
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}

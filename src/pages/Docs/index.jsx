@@ -79,10 +79,10 @@ const Docs = () => {
       {/* Header */}
       <div className="relative z-10 pt-24 md:pt-32 pb-12 md:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 md:mb-6 tracking-tight">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 tracking-tight">
             Policy Insights
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 font-body leading-relaxed max-w-3xl mx-auto">
+          <p className="text-base md:text-lg text-gray-300 font-body leading-relaxed max-w-3xl mx-auto">
             Our systematic approach to healthcare policy implementation, ensuring measurable impact and sustainable transformation across African healthcare systems.
           </p>
         </div>

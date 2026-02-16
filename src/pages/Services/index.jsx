@@ -85,10 +85,10 @@ const Services = () => {
       {/* Header */}
       <div className="relative z-10 pt-24 md:pt-32 pb-12 md:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 md:mb-6 tracking-tight">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 tracking-tight">
             Strategic Solutions
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+          <p className="text-base md:text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto">
             Comprehensive healthcare solutions designed to transform delivery systems across Africa through
             innovative technology and strategic public health initiatives.
           </p>
@@ -114,7 +114,7 @@ const Services = () => {
                       ? 'bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 border-2 border-emerald-500/30 group-hover:scale-110'
                       : 'bg-gradient-to-br from-blue-500/20 to-blue-600/20 border-2 border-blue-500/30 group-hover:scale-110'
                   }`}>
-                    <span className={`text-2xl md:text-3xl font-bold ${
+                    <span className={`text-xl md:text-2xl font-bold ${
                       service.color === 'emerald' ? 'text-emerald-400' : 'text-blue-400'
                     }`}>
                       {index + 1}
@@ -124,7 +124,7 @@ const Services = () => {
                   {/* Content */}
                   <div className="flex-1">
                     <div className="flex items-start justify-between gap-4 mb-4">
-                      <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
+                      <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-white">
                         {service.title}
                       </h3>
                       <div className={`p-3 rounded-xl ${

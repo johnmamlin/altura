@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     host: '0.0.0.0', 
-    port: 5173,       
+    port: 5177,       
     strictPort: true, 
     allowedHosts: true // <--- Change this to 'true' to allow the VS Code link
   },
